@@ -286,16 +286,7 @@ async function handlePurchaseReturn() {
         refreshCurrentView(templateId);
         return;
       }
-      // Fallback: try direct insert
-      const { error } = await supabaseClient
-        .from('purchases')
-        .insert([{ user_id: userId, template_id: templateId, reference }]);
-      if (error) throw error;
-      unlockComponent(templateId);
-      localStorage.removeItem('pendingPurchase');
-      localStorage.removeItem('pendingUserId');
-      showToast('Payment successful! Template unlocked.');
-      refreshCurrentView(templateId);
+              throw new Error(verifyResult.error || 'Backend verification failed.');
     } catch (err) {
       console.error('Purchase recording failed:', err);
       storeFailedTransaction(reference, templateId, userId);
@@ -456,7 +447,8 @@ function runFilter() {
   const q = state.query.trim().toLowerCase();
   const f = state.filter;
   let filtered = TEMPLATES.filter(t => {
-    const categoryMatch = f === "all" || f === "free" || f === "premium" || t.category === f;
+        const kind = ['starter-kit', 'module', 'workflow'].includes(t.category) ? t.category : 'template';
+    const categoryMatch = f === "all" || f === "free" || f === "premium" || kind === f;
     const searchMatch = q === "" ||
       t.title.toLowerCase().includes(q) ||
       (t.description && t.description.toLowerCase().includes(q)) ||
@@ -786,7 +778,14 @@ async function openDetailView(template) {
     }
   }
   document.getElementById('detailDescription').textContent = template.description || 'No description available.';
-  document.getElementById('detailCategoryBadge').textContent = template.category;
+   const included = {
+    'starter-kit': ['Full source code', 'setup.sql', 'README.md setup guide', 'Placeholder keys only'],
+    module: ['Copy-paste code', 'README.md embed guide', 'Placeholder keys only'],
+    workflow: ['n8n/Make .json workflow', 'Setup guide']
+  }[template.category] || ['HTML, CSS and JavaScript files', 'Assets and icons'];
+  document.getElementById('detailIncluded').innerHTML = included
+    .map(item => `<div class="included-item"><span style="color:#d97706">✓</span>${item}</div>`)
+    .join('');
 
   const priceBadge = document.getElementById('detailPriceBadge');
   const buyBtn = document.getElementById('detailBuyBtn');
@@ -804,7 +803,7 @@ async function openDetailView(template) {
 
   if (template.price > 0) {
     priceBadge.style.display = 'none';
-    priceLine.textContent = `Price: ₦${Number(template.price).toLocaleString('en-NG')}`;
+    priceLine.textContent = `₦${Number(template.price).toLocaleString('en-NG')}`;
 
     const owned = await isUnlocked(template.id);
     if (owned) {
@@ -1567,6 +1566,7 @@ document.getElementById('freeGrid').innerHTML = `
     openAuthModal('login');
   }
     }
+
 /* ============================================================
    UI VAULT — SCRIPT — PART 12
    Final Kick-off

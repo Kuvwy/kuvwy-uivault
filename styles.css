@@ -450,7 +450,7 @@ img {
   background: var(--bg-secondary);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 18px 80px 18px 52px;
+  padding: 18px 18px 18px 52px;
   color: var(--text-primary);
   font-family: inherit;
   font-size: 1.05rem;
