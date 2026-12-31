@@ -237,14 +237,17 @@
             </div>
             <div class="form-group">
               <label>Category</label>
-              <select id="sfCategory">
+             <select id="sfCategory">
                 <option value="">Select...</option>
                 <option value="landing">Landing</option>
                 <option value="dashboard">Dashboard</option>
                 <option value="portfolio">Portfolio</option>
                 <option value="ecommerce">E-commerce</option>
                 <option value="saas">SaaS</option>
-              </select>
+                              <option value="starter-kit">Starter Kit</option>
+                <option value="module">Drop-In Module</option>
+                <option value="workflow">AI Workflow</option>
+            </select>
             </div>
           </div>
           <div class="form-row">
@@ -454,7 +457,7 @@ const error = null;
     const { data: sessionData } = await sb.auth.getSession();
     const token = sessionData.session?.access_token || SUPABASE_ANON_KEY;
     
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/templates?select=id,title,category,price,thumbnail_url,contributor_id&contributor_id=eq.${contributorRecord.id}&limit=50`, {
+   const res = await fetch(`${SUPABASE_URL}/rest/v1/templates?select=id,title,category,price,thumbnail_url,contributor_id,status&contributor_id=eq.${contributorRecord.id}&limit=50`, {
   headers: {
     'apikey': SUPABASE_ANON_KEY,
     'Authorization': 'Bearer ' + token,
@@ -480,7 +483,7 @@ const error = null;
         </div>
         <div class="tpl-info">
           <div class="tpl-title">${t.title}</div>
-          <div class="tpl-meta">${t.category}</div>
+        <div class="tpl-meta">${t.category} · ${t.status}</div>
         </div>
         <div class="tpl-price">₦${Number(t.price).toLocaleString()}</div>
       </div>
@@ -555,7 +558,7 @@ const error = null;
       if (thumbnailFile) {
         const imgName = `thumbnails/contributor-${contributorRecord.id}-${Date.now()}.${thumbnailFile.name.split('.').pop()}`;
         const { data: imgData, error: imgError } = await sb.storage
-          .from('websites')
+          .from('templates')
           .upload(imgName, thumbnailFile, { contentType: thumbnailFile.type, upsert: false });
         if (imgError) {
           errEl.textContent = 'Thumbnail upload failed: ' + imgError.message;
@@ -564,7 +567,7 @@ const error = null;
           this.textContent = 'Submit Template';
           return;
         }
-        const { data: urlData } = sb.storage.from('websites').getPublicUrl(imgData.path);
+        const { data: urlData } = sb.storage.from('templates').getPublicUrl(imgData.path);
         thumbnailUrl = urlData.publicUrl;
       }
       const html_content = document.getElementById('sfHtml').value;
@@ -573,7 +576,8 @@ const error = null;
 
       
 
-      if (!title || !category || !price || price < 500 || !description || !html_content) {
+     const isKit = ['starter-kit', 'module', 'workflow'].includes(category);
+      if (!title || !category || !price || price < 500 || !description || (isKit ? !zipFile : !html_content)) {
         errEl.textContent = 'Please fill in all required fields. Minimum price is ₦500.';
         errEl.style.display = 'block';
         return;
@@ -595,11 +599,12 @@ const error = null;
           html_content,
           css_content,
           js_content,
-          contributor_id: contributorRecord.id
+          contributor_id: contributorRecord.id,
+          status: 'pending'
         });
 
         if (error) throw error;
-        toast('Template submitted and live!');
+                toast('Submitted! It goes live after review.');
         // Reset form
         ['sfTitle','sfDescription','sfTags','sfHtml','sfCss','sfJs'].forEach(id => {
           
