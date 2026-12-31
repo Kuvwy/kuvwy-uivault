@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review uploads</title>
+<style>
+  body{font-family:sans-serif;max-width:600px;margin:auto;padding:16px}
+  .card{border:1px solid #ddd;border-radius:12px;padding:14px;margin-bottom:14px}
+  img{max-width:100%;border-radius:8px}
+  pre{max-height:240px;overflow:auto;background:#f5f5f5;padding:8px}
+  button{padding:10px 14px;margin:6px 6px 0 0}
+  img{max-height:200px;object-fit:cover}
+</style>
+</head>
+<body>
+<h2>Pending uploads</h2>
+<div id="list">Loading...</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://umfwvksnaqgtjvkgpgow.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVtZnd2a3NuYXFndGp2a2dwZ293Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1MTE5MTMsImV4cCI6MjA5NjA4NzkxM30.TNjDua10Xy1xo206yau6jjDdPJN5PRQTmOmE-l5Cte0';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const list = document.getElementById('list');
+
+function el(tag, text, parent) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  parent.appendChild(node);
+  return node;
+}
+
+async function load() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { list.textContent = 'Log in on the store first, then reload.'; return; }
+  const { data, error } = await sb.from('templates').select('*').eq('status', 'pending');
+  if (error) { list.textContent = error.message; return; }
+  list.textContent = data.length ? '' : 'Nothing pending.';
+
+  data.forEach(t => {
+    const card = el('div', '', list);
+    card.className = 'card';
+    el('h3', t.title, card);
+    el('p', `${t.category} · ₦${t.price}`, card);
+    el('p', t.description, card);
+    if (t.thumbnail_url) el('img', '', card).src = t.thumbnail_url;
+    const code = [t.html_content, t.css_content, t.js_content].filter(Boolean).join('\n\n');
+    if (code) el('pre', code, card);
+
+    if (t.file_path) el('button', 'Download ZIP', card).onclick = async () => {
+      const { data: link, error } = await sb.storage.from('websites')
+        .createSignedUrl(t.file_path, 600, { download: true });
+      if (error) return alert(error.message);
+      location.href = link.signedUrl;
+    };
+    el('button', 'Approve', card).onclick = () => setStatus(t, 'approved');
+    el('button', 'Reject', card).onclick = () => setStatus(t, 'rejected');
+  });
+}
+
+async function setStatus(t, status) {
+  if (!confirm(`Mark "${t.title}" as ${status}?`)) return;
+  const { data, error } = await sb.from('templates')
+    .update({ status }).eq('id', t.id).select('id');
+  if (error || !data.length) return alert(error ? error.message : 'Not allowed: use your admin account.');
+  load();
+}
+
+load().catch(e => { list.textContent = 'Error: ' + e.message; });
+</script>
+</body>
+</html>

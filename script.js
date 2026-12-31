@@ -493,7 +493,7 @@ function buildCard(template, isPremium) {
       ${premiumBadge}
     </div>
     <div class="card-body">
-      <div class="card-meta">${tagMarkup}<span class="card-tag single-page-tag">Single Page</span></div>
+    <div class="card-meta">${tagMarkup}<span class="card-tag single-page-tag">${{ 'starter-kit': 'Starter Kit', module: 'Module', workflow: 'Workflow' }[template.category] || 'Single Page'}</span></div>
       <h2 class="card-title">${template.title}</h2>
     </div>
   `;
@@ -721,16 +721,13 @@ async function openPreview(templateId) {
       .single();
     if (error) throw error;
     if (!data) throw new Error('Template not found');
-
-    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+    
     const html = stripDocumentWrapper(data.html_content || '');
     const css = data.css_content || '';
     const js = data.js_content || '';
     const title = escapeHtml(data.title || 'Preview');
 
-    iframeDoc.open();
-    iframeDoc.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title}</title><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:24px;background:#fff;color:#050505;line-height:1.6}${css}</style></head><body>${html}<script>(function(){document.addEventListener('DOMContentLoaded',function(){try{${js}}catch(e){console.error(e);var d=document.createElement('div');d.style.cssText='color:#e11d48;padding:16px;margin-top:16px;background:#fef2f2;border-radius:8px;font-family:monospace;font-size:13px;';d.textContent='JS Error: '+e.message;document.body.appendChild(d);}});})();<\/script></body></html>`);
-    iframeDoc.close();
+    iframe.srcdoc =`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title}</title><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:24px;background:#fff;color:#050505;line-height:1.6}${css}</style></head><body>${html}<script>(function(){document.addEventListener('DOMContentLoaded',function(){try{${js}}catch(e){console.error(e);var d=document.createElement('div');d.style.cssText='color:#e11d48;padding:16px;margin-top:16px;background:#fef2f2;border-radius:8px;font-family:monospace;font-size:13px;';d.textContent='JS Error: '+e.message;document.body.appendChild(d);}});})();<\/script></body></html>`;
     if (loading) loading.hidden = true;
   } catch (err) {
     console.error('Preview failed:', err);
@@ -743,7 +740,7 @@ function closePreview() {
   const modal = document.getElementById('previewModal');
   const iframe = document.getElementById('previewIframe');
   if (modal) { modal.hidden = true; document.body.style.overflow = ''; }
-  if (iframe) iframe.src = 'about:blank';
+ if (iframe) iframe.removeAttribute('srcdoc');
 }
 
 function stripDocumentWrapper(html) {
@@ -791,6 +788,7 @@ async function openDetailView(template) {
   const buyBtn = document.getElementById('detailBuyBtn');
   const copyBtn = document.getElementById('detailCopyBtn');
   const previewBtn = document.getElementById('detailPreviewBtn');
+  previewBtn.style.display = ['starter-kit', 'module', 'workflow'].includes(template.category) ? 'none' : '';
   const addToCartBtn = document.getElementById('detailAddToCartBtn');
 
   // Price line
@@ -1547,7 +1545,7 @@ document.getElementById('freeGrid').innerHTML = `
   </div>`;
     const { data, error } = await supabaseClient
       .from('templates')
-      .select('*');
+      .select('*').eq('status', 'approved');
     if (error) throw error;
     TEMPLATES = data || [];
     localStorage.setItem('cachedTemplates', JSON.stringify(TEMPLATES));
