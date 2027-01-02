@@ -119,6 +119,42 @@
       #onboardingSection { padding: 28px 20px; }
       .submit-form { padding: 20px; }
     }
+    /* ===== CONTRIBUTOR REFRESH ===== */
+body { background:#f5f6fa; color:#14182b; }
+.nav { background:#102a60; border:none; padding:14px 16px; }
+.nav-logo, .nav-logo span { color:#fff; }
+.nav-logo img { background:#fff; border-radius:8px; padding:3px; }
+.nav-right { min-width:0; gap:8px; }
+.nav-user { color:#c9d2ea; max-width:34vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.75rem; }
+.btn-logout { background:transparent; color:#fff; border-color:#ffffff55; white-space:nowrap; }
+.container { padding:20px 16px 48px; }
+h1, h2 { color:#102a60; }
+.dash-header h1 { font-size:1.5rem; }
+.stats-row { grid-template-columns:repeat(3,1fr) !important; gap:8px; }
+.stat-card { padding:12px 10px; border-radius:12px; }
+.stat-label { font-size:.62rem; letter-spacing:.04em; }
+.stat-value { font-size:1.35rem; }
+.dash-tabs { display:flex; background:none; padding:0; gap:0; border-bottom:2px solid #e3e6ef; border-radius:0; }
+.dash-tab { flex:1; background:none !important; box-shadow:none !important; border-radius:0 !important; border-bottom:3px solid transparent !important; }
+.dash-tab.active { color:#102a60; border-bottom-color:#ff8800 !important; }
+.submit-form, .tpl-item, #onboardingSection, #authWall { background:#fff; border:1px solid #e3e6ef; border-radius:14px; box-shadow:none; }
+#authWall { padding:24px 18px; }
+.form-group input, .form-group select, .code-area { border-radius:10px; font-size:1rem; }
+.form-group input:focus, .form-group select:focus { border-color:#102a60; outline:3px solid #102a6022; }
+.btn-primary { background:#ff8800 !important; color:#14182b !important; border-radius:10px; font-weight:700; }
+.how { list-style:none; counter-reset:s; padding:0; margin:16px 0; text-align:left; }
+.how li { counter-increment:s; display:block; position:relative; padding:0 0 14px 40px; font-size:.92rem; line-height:1.5; }
+.how li::before { content:counter(s); position:absolute; left:0; width:28px; height:28px; border-radius:50%; background:#102a60; color:#fff; display:grid; place-items:center; font-size:.8rem; }
+    /* tighter submit form */
+.submit-form { padding:20px 16px !important; }
+.form-row { gap:0 !important; margin:0 !important; }
+.form-group { margin:0 0 16px !important; }
+.form-group label { font-size:.85rem; margin-bottom:6px; }
+.form-group input, .form-group select { padding:12px !important; }
+.form-group:has(#sfAccent) { display:none; }
+input[type=file] { border:2px dashed #c5cbe0 !important; background:#f5f6fa !important; }
+input[type=file]::file-selector-button { background:#102a60; color:#fff; border:0; border-radius:8px; padding:8px 12px; margin-right:10px; }
+.code-area { min-height:110px !important; }
   </style>
 </head>
 <body>
@@ -141,14 +177,24 @@
     <div id="authWall" style="display:none;">
       <h2>Contributor Portal</h2>
       <p>Log in to your Kuvwy account to access the contributor dashboard.</p>
+      <ol class="how">
+  <li><b>Submit</b> your kit or template as a ZIP with a setup guide.</li>
+  <li><b>We review it.</b> Nothing goes live until it's approved.</li>
+  <li><b>You earn 70%</b> of every sale, paid to your bank.</li>
+      </ol>
       <a href="/" class="auth-wall-btn">Go to UIVault to log in</a>
     </div>
 
     <!-- ONBOARDING -->
     <div id="onboardingSection" style="display:none;">
       <h1>Become a Contributor</h1>
-      <p>Submit your templates to UIVault and earn 70% of every sale. We handle payments, hosting, and delivery.</p>
-      <div class="split-info">You keep <strong>70%</strong> · Kuvwy takes <strong>30%</strong> · Payouts are automatic via Paystack.</div>
+      <p>Sell your kits, modules, workflows and UI templates on UIVault and earn 70% of every sale. We handle payments, hosting, and delivery.</p>
+      <div class="split-info">You keep <strong>70%</strong> · Kuvwy takes <strong>30%</strong> · Payouts are sent manually by Kuvwy.</div>
+      <ol class="how">
+  <li><b>Submit</b> your kit or template as a ZIP with a setup guide.</li>
+  <li><b>We review it.</b> Nothing goes live until it's approved.</li>
+  <li><b>You earn 70%</b> of every sale, paid to your bank.</li>
+      </ol>
 
       <div class="form-group">
         <label>Display Name</label>
@@ -194,13 +240,13 @@
     <div id="dashboardSection">
       <div class="dash-header">
         <h1 id="dashWelcome">Welcome back</h1>
-        <p>Manage your templates and track your earnings.</p>
+        <p>Manage your products and track your earnings.</p>
       </div>
 
       <!-- STATS -->
       <div class="stats-row">
         <div class="stat-card">
-          <div class="stat-label">Templates</div>
+          <div class="stat-label">Products</div>
           <div class="stat-value" id="statTemplates">0</div>
         </div>
         <div class="stat-card">
@@ -215,22 +261,22 @@
 
       <!-- TABS -->
       <div class="dash-tabs">
-        <button class="dash-tab active" data-tab="tabTemplates">My Templates</button>
-        <button class="dash-tab" data-tab="tabSubmit">Submit Template</button>
+        <button class="dash-tab active" data-tab="tabTemplates">My Products</button>
+        <button class="dash-tab" data-tab="tabSubmit">Submit product</button>
         <button class="dash-tab" data-tab="tabEarnings">Earnings</button>
       </div>
 
       <!-- MY TEMPLATES -->
       <div id="tabTemplates" class="active">
         <div class="template-list" id="myTemplatesList">
-          <div class="empty-state">Loading your templates...</div>
+          <div class="empty-state">Loading your Products...</div>
         </div>
       </div>
 
       <!-- SUBMIT TEMPLATE -->
       <div id="tabSubmit">
         <div class="submit-form">
-          <h2>Submit a New Template</h2>
+          <h2>Submit a New Product</h2>
           <div class="form-row">
             <div class="form-group">
               <label>Title</label>
@@ -262,8 +308,8 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Description</label>
-            <input type="text" id="sfDescription" placeholder="One sentence describing what this template does" />
+            <label>One sentence describing what this product does</label>
+            <input type="text" id="sfDescription" placeholder="One sentence describing what this product does" />
           </div>
           <div class="form-group">
             <label>Tags (comma separated)</label>
@@ -272,7 +318,7 @@
           <div class="form-group">
             <label>Thumbnail Image</label>
             <input type="file" id="sfThumbnail" accept="image/*" style="padding:10px 14px;border:1px solid var(--border);border-radius:8px;width:100%;font-family:inherit;font-size:0.9rem;background:#fff;" />
-            <div class="file-hint">Upload a screenshot of your template. PNG or JPG recommended.</div>
+            <div class="file-hint">Upload a screenshot of your product. PNG or JPG recommended.</div>
           </div>
           <div class="form-group">
             <label>ZIP File</label>
@@ -292,7 +338,7 @@
             <textarea class="code-area" id="sfJs" placeholder="Paste your JS here (optional)..."></textarea>
           </div>
           <div class="form-error" id="sfErr" style="margin-bottom:12px;font-size:0.88rem;"></div>
-          <button class="btn-primary" id="sfSubmitBtn">Submit Template</button>
+          <button class="btn-primary" id="sfSubmitBtn">Submit Product</button>
         </div>
       </div>
 
@@ -471,7 +517,7 @@ const error = null;
     const list = document.getElementById('myTemplatesList');
 
     if (!Array.isArray(data) || data.length === 0) {
-      list.innerHTML = '<div class="empty-state">No templates yet. Submit your first one!</div>';
+      list.innerHTML = '<div class="empty-state">No products yet. Submit your first one!</div>';
       document.getElementById('statTemplates').textContent = '0';
       return;
     }
@@ -503,7 +549,7 @@ const error = null;
 
       const list = document.getElementById('earningsList');
       if (error || !data || data.length === 0) {
-        list.innerHTML = '<div class="empty-state">No earnings yet. When your templates sell, payouts appear here.</div>';
+        list.innerHTML = '<div class="empty-state">No earnings yet. When your products sell, payouts appear here.</div>';
         document.getElementById('statSales').textContent = '0';
         document.getElementById('statEarnings').textContent = '₦0';
         return;
@@ -518,7 +564,7 @@ const error = null;
         return `
           <div class="earning-item">
             <div>
-              <div style="font-weight:600;font-size:0.9rem;">Template #${e.template_id}</div>
+              <div style="font-weight:600;font-size:0.9rem;">Product #${e.template_id}</div>
               <div class="earning-meta">${date} · Ref: ${e.purchase_reference}</div>
             </div>
             <div class="earning-amount">₦${Number(e.contributor_share).toLocaleString()}</div>
@@ -535,6 +581,17 @@ const error = null;
         box.parentElement.style.display = isKit ? 'none' : '';
         if (isKit) box.value = '';
       });
+    });
+
+        const priceBox = document.getElementById('sfPrice');
+    const earnNote = document.createElement('div');
+    earnNote.className = 'file-hint';
+    priceBox.after(earnNote);
+    priceBox.addEventListener('input', () => {
+      const p = Number(priceBox.value);
+      earnNote.textContent = p >= 500
+        ? `You earn ₦${Math.round(p * 0.7).toLocaleString()} per sale`
+        : 'Minimum price is ₦500';
     });
 
     // ===== SUBMIT TEMPLATE =====
@@ -560,7 +617,7 @@ const error = null;
           errEl.textContent = 'ZIP upload failed: ' + uploadError.message;
           errEl.style.display = 'block';
           this.disabled = false;
-          this.textContent = 'Submit Template';
+          this.textContent = 'Submit Product';
           return;
         }
         uploadedFilePath = uploadData.path;
@@ -575,7 +632,7 @@ const error = null;
           errEl.textContent = 'Thumbnail upload failed: ' + imgError.message;
           errEl.style.display = 'block';
           this.disabled = false;
-          this.textContent = 'Submit Template';
+          this.textContent = 'Submit Product';
           return;
         }
         const { data: urlData } = sb.storage.from('templates').getPublicUrl(imgData.path);
@@ -633,7 +690,7 @@ const error = null;
         errEl.style.display = 'block';
       } finally {
         this.disabled = false;
-        this.textContent = 'Submit Template';
+        this.textContent = 'Submit  Product';
       }
     });
   </script>

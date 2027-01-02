@@ -2886,3 +2886,131 @@ img {
     padding: 12px;
   }
 }
+/* ===== 2027 REFRESH ===== */
+body { color:#14182b; background:#fff; }
+.search-zone { padding:40px 20px 16px !important; text-align:left !important; }
+.hero-text { text-align:left !important; margin:0 !important; }
+.hero-tag { display:none; }
+.hero-text h1 { font-size:clamp(2.2rem,9vw,3.8rem) !important; line-height:1.05 !important; color:#102a60; margin:0 0 14px !important; }
+.hero-text h1 .accent::after { display:none; }
+.hero-sub { font-size:1rem !important; margin:0 0 24px !important; color:#5b6178; }
+.search-wrapper { margin:0 0 14px !important; }
+.filter-bar { flex-wrap:nowrap !important; justify-content:flex-start !important; overflow-x:auto; gap:8px; }
+.filter-btn { flex:0 0 auto; padding:9px 16px !important; border-radius:8px !important; }
+.filter-btn.active { background:#102a60 !important; border-color:#102a60 !important; color:#fff !important; }
+.grid-container > a:first-child { background:#f5f6fa !important; color:#102a60 !important; box-shadow:none !important; border-radius:12px !important; }
+.section-title, .detail-title, .template-card .card-title { font-style:normal !important; color:#102a60 !important; }
+.template-card .card-image { height:auto !important; aspect-ratio:16/10; background-position:top center !important; }
+.btn-primary { background:#102a60 !important; color:#fff !important; }
+.btn-buy { background:#ff8800 !important; color:#14182b !important; }
+.description-card, .description-card .detail-desc { font-style:normal !important; }
+/* contributor row + alignment fixes */
+.search-zone { padding-left:25px !important; padding-right:25px !important; }
+.grid-container > a:first-child { flex-direction:column !important; align-items:flex-start !important;
+  text-align:left !important; padding:14px 16px !important; margin:0 0 20px !important;
+  max-width:520px !important; background:#fff !important; border:1px solid #e3e6ef; }
+.grid-container > a:first-child > :first-child { display:none; }
+.grid-container > a:first-child span { font-size:0.95rem !important; margin:0 !important; letter-spacing:0 !important; }
+.grid-container > a:first-child span:last-child { font-size:0.8rem !important; color:#5b6178; }
+.hero-text h1 .accent { color:#ff8800 !important; background:none !important; -webkit-text-fill-color:#ff8800; }
+.search-icon { z-index:2; }
+.filter-bar::-webkit-scrollbar { display:none; }
+/* ===== PRODUCT PAGE (phones) ===== */
+@media (max-width:767px) {
+  .detail-container { grid-template-columns:1fr !important; gap:14px !important; padding:16px !important; box-shadow:none !important; }
+  .detail-container > * { grid-column:1 !important; grid-row:auto !important; min-width:0; }
+  .detail-header { display:contents !important; }
+  .back-btn { order:1; justify-self:start; padding:4px 0 !important; margin:0 !important; }
+  .detail-preview-image { order:2; height:240px !important; min-height:0 !important; }
+  .detail-badges { order:3; }
+  .detail-title { order:4; font-size:1.6rem !important; margin:0 !important; }
+  #detailPriceDisplay, .detail-container .template-price { order:5; margin:0 !important; }
+  .detail-sidebar { order:6; gap:0 !important; }
+  .description-card { order:7; }
+  .included-section { order:8; }
+}
+.description-card { background:none !important; border:none !important; padding:0 !important; box-shadow:none !important; }
+.description-card .detail-desc { border:none !important; padding:0 !important; margin:0 !important;
+  font-family:inherit !important; font-size:1rem !important; font-weight:400 !important; line-height:1.65 !important; color:#5b6178 !important; }
+.description-card::before, .detail-desc::before { display:none !important; }
+/* ===== CARDS, MENU, CART, FOOTER ===== */
+.paid-badge { left:auto !important; right:12px; background:#ff8800 !important; color:#14182b !important; border-radius:6px !important; box-shadow:none !important; }
+.single-page-tag { background:#f5f6fa !important; color:#5b6178 !important; border:none !important; border-radius:6px !important; }
+.cart-count { background:#ff8800 !important; color:#14182b !important; }
+.mnav-sub { color:#5b6178 !important; }
+.about-text { color:#5b6178 !important; font-size:0.9rem !important; }
+.site-footer { padding-top:28px !important; padding-bottom:24px !important; }
+
+/* cart */
+.cart-items { background:#f5f6fa; padding:12px !important; }
+.cart-item { background:#fff !important; border:1px solid #e3e6ef !important; border-left:4px solid #ff8800 !important;
+  border-radius:12px !important; padding:14px !important; margin:0 0 10px !important; align-items:center; }
+.cart-item-title { font-size:1rem !important; color:#102a60 !important; }
+.cart-item-price { color:#14182b !important; }
+.cart-item-remove { color:#8a90a6 !important; }
+.cart-footer { display:flex !important; flex-direction:column; gap:10px; border-top:1px solid #e3e6ef; }
+.cart-total { color:#102a60; margin:0 !important; }
+.cart-total span { color:#14182b !important; }
+#checkoutBtn { order:2; background:#ff8800 !important; color:#14182b !important; margin:0 !important; padding:15px !important; }
+#browseTemplatesBtn { order:3; border:none !important; background:none !important; color:#102a60 !important; padding:6px !important; margin:0 !important; }
+.cart-empty { color:#5b6178 !important; }
+/* menu and cart: same speed */
+.mobile-nav { transition: transform .6s ease, visibility 0s linear .6s !important; }
+.mobile-nav.open { transition: transform .6s ease, visibility 0s !important; }
+.cart-sidebar { transition: transform .6s ease !important; }
+/* ===== LOGIN BOX ===== */
+.auth-box { padding:28px 22px !important; border-radius:16px !important; max-width:400px; border:none !important; }
+.auth-logo { color:#102a60; font-weight:700; font-size:1.15rem !important; margin:0 0 18px !important; }
+.logo-dot { display:none !important; }
+.auth-tabs { background:none !important; border-bottom:2px solid #e3e6ef; border-radius:0 !important; padding:0 !important; margin:0 0 18px !important; }
+.auth-tab { background:none !important; box-shadow:none !important; border-radius:0 !important; border-bottom:3px solid transparent !important; color:#5b6178; }
+.auth-tab.active { color:#102a60 !important; border-bottom-color:#ff8800 !important; }
+.auth-subtitle { font-size:.9rem !important; font-weight:400 !important; color:#5b6178; margin:0 0 16px !important; }
+.auth-input { border-radius:10px !important; background:#fff !important; border:1px solid #c5cbe0 !important; }
+.auth-input:focus { border-color:#102a60 !important; outline:3px solid #102a6022; }
+.auth-forgot-link { color:#102a60 !important; font-weight:600; }
+.auth-submit { background:#102a60 !important; color:#fff !important; border-radius:10px !important; }
+.auth-switch { font-size:.88rem !important; font-weight:400 !important; }
+.auth-switch-link { color:#102a60 !important; }
+/* ===== PRODUCT PAGE POLISH ===== */
+.detail-container { border:none !important; border-radius:0 !important; box-shadow:none !important; background:#fff !important; }
+.back-btn { color:#5b6178 !important; font-size:.9rem !important; }
+.back-btn svg { display:none; }
+.back-btn::before { content:"←"; margin-right:8px; }
+
+.detail-preview-image { border:1px solid #e3e6ef; border-radius:12px !important; overflow:hidden; }
+.detail-preview-image img { object-position:top center !important; }
+
+.detail-badges, .detail-badges * { font-size:.72rem !important; font-weight:600; color:#5b6178 !important; text-transform:uppercase; letter-spacing:.08em; }
+.detail-title { font-family:inherit !important; font-size:1.4rem !important; font-weight:700 !important; line-height:1.25 !important; }
+#detailPriceDisplay, .detail-container .template-price { font-size:1.25rem !important; color:#14182b !important; }
+
+.detail-actions button { padding:13px !important; font-size:.95rem !important; border-radius:10px !important; }
+#detailCopyBtn { background:#ff8800 !important; color:#14182b !important; border:none !important; }
+
+.description-card .detail-desc { font-size:.95rem !important; }
+.included-section { border-top:1px solid #e3e6ef; padding-top:18px; }
+.included-section h3 { font-size:.95rem !important; color:#102a60 !important; text-transform:none !important; letter-spacing:0 !important; }
+.included-item { background:none !important; border:none !important; padding:5px 0 !important; margin:0 !important; font-size:.92rem !important; font-weight:400 !important; }
+/* ===== PRODUCT PAGE REDESIGN ===== */
+@media (max-width:767px) {
+  .detail-view, .detail-container { animation:none !important; transform:none !important; }
+  .detail-container { padding:14px 16px 100px !important; }
+  .detail-preview-image { height:330px !important; border:1px solid #d5d9e6 !important; border-top:28px solid #e9ecf4 !important; box-shadow:0 14px 30px #102a6022 !important; position:relative; }
+  .detail-sidebar { position:fixed !important; left:0; right:0; bottom:0; z-index:90; background:#fff; border-top:1px solid #e3e6ef; box-shadow:0 -6px 20px #102a6014; padding:10px 14px calc(10px + env(safe-area-inset-bottom)) !important; margin:0 !important; }
+  .detail-actions { display:flex !important; flex-direction:row !important; gap:8px !important; margin:0 !important; }
+  .detail-actions button { flex:1; margin:0 !important; width:auto !important; }
+  .detail-actions button[hidden] { display:none !important; }
+}
+.detail-badges { justify-self:start; background:#fff1df; padding:5px 10px; border-radius:6px; }
+.detail-badges * { color:#a85a00 !important; }
+.detail-title { font-size:1.65rem !important; letter-spacing:-.02em; }
+.description-card .detail-desc { color:#3d435a !important; line-height:1.7 !important; }
+.included-section { background:#102a60; border:none !important; border-radius:14px; padding:18px !important; }
+.included-section h3 { color:#fff !important; margin:0 0 8px !important; }
+.included-item { color:#fff !important; }
+.included-item span { color:#ff8800 !important; }
+/* ===== ALERTS ===== */
+.toast { background:#14182b !important; color:#fff !important; border-radius:8px !important; box-shadow:none !important;
+  padding:12px 16px !important; font-size:.9rem !important; font-weight:500 !important;
+  width:max-content; max-width:calc(100% - 32px); white-space:normal !important; text-align:center; z-index:10000 !important; }

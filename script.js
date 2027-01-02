@@ -232,7 +232,7 @@ function proceedToSingleCheckout(template) {
 
             if (verifyResult.success) {
               unlockComponent(template.id);
-              showToast('Template unlocked! You can now download it from your Profile.');
+              showToast('Product unlocked! You can now download it from your Profile.');
               refreshCurrentView(template.id);
             } else {
               throw new Error(verifyResult.error || 'Backend verification failed.');
@@ -282,7 +282,7 @@ async function handlePurchaseReturn() {
         unlockComponent(templateId);
         localStorage.removeItem('pendingPurchase');
         localStorage.removeItem('pendingUserId');
-        showToast('Payment successful! Template unlocked.');
+        showToast('Payment successful! Product unlocked.');
         refreshCurrentView(templateId);
         return;
       }
@@ -321,7 +321,7 @@ async function loadProfileList() {
     if (error) throw error;
 
     if (!purchases || purchases.length === 0) {
-      list.innerHTML = '<div class="profile-empty"><div class="profile-empty-icon"></div>No owned templates yet.<br>Purchase a premium template to see it here.</div>';
+      list.innerHTML = '<div class="profile-empty"><div class="profile-empty-icon"></div>No owned products yet.<br>Buy a premium product to see it here.</div>';
       return;
     }
 
@@ -506,7 +506,7 @@ function renderGrid() {
   const freeCount = state.free.length;
   const premiumCount = state.premium.length;
   const total = freeCount + premiumCount;
-  resultsCount.innerHTML = `Showing <strong id="countNum">0</strong> template${total !== 1 ? 's' : ''}`;
+  resultsCount.innerHTML = `Showing <strong id="countNum">0</strong> product${total !== 1 ? 's' : ''}`;
 const countEl = document.getElementById('countNum');
 const duration = 1200;
 const steps = 50;
@@ -689,17 +689,33 @@ async function downloadTemplate(templateId) {
 
 // ===== TOAST =====
 function showToast(message) {
-  const existing = document.querySelector('.toast');
-  if (existing) existing.remove();
+  const wording = {
+    'Welcome back!': 'Signed in',
+    'Account created! Welcome to Kuvwy.': 'Account created',
+    'Logged out successfully.': 'Signed out',
+    'Payment successful! Product unlocked.': 'Payment confirmed. Your product is ready.',
+    'Product unlocked! You can now download it from your Profile.': 'Payment confirmed. Find your download in My Purchases.',
+    'All products unlocked! Download from your Profile.': 'Payment confirmed. Find your downloads in My Purchases.',
+    'Added to cart': 'Added to cart',
+    'Already in cart': 'This item is already in your cart',
+    'Code copied to clipboard!': 'Code copied',
+    'Download starting...': 'Preparing your download',
+    'Purchases refreshed!': 'Purchases updated'
+  };
+  const text = wording[message] || message;
+  const bad = /fail|could not|cancel|not found|please|empty|no products/i.test(text);
+
+  document.querySelector('.toast')?.remove();
   const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.textContent = message;
+  toast.className = 'toast' + (bad ? ' toast-warn' : '');
+  toast.setAttribute('role', 'status');
+  toast.textContent = text;
   document.body.appendChild(toast);
   requestAnimationFrame(() => toast.classList.add('show'));
   setTimeout(() => {
     toast.classList.remove('show');
     setTimeout(() => toast.remove(), 300);
-  }, 2000);
+  }, /ref/i.test(text) ? 12000 : bad ? 5000 : 3000);
 }
 
 // ===== PREVIEW =====
@@ -720,7 +736,7 @@ async function openPreview(templateId) {
       .eq('id', templateId)
       .single();
     if (error) throw error;
-    if (!data) throw new Error('Template not found');
+    if (!data) throw new Error('Product not found');
     
     const html = stripDocumentWrapper(data.html_content || '');
     const css = data.css_content || '';
@@ -808,7 +824,7 @@ async function openDetailView(template) {
       buyBtn.hidden = true;
       copyBtn.hidden = false;
       copyBtn.textContent = template.file_path ? 'Download ZIP' : 'Copy Code';
-      previewBtn.textContent = "Preview Owned Template";
+      previewBtn.textContent = "Preview Owned Product";
       addToCartBtn.hidden = true;
     } else {
       buyBtn.hidden = false;
@@ -1239,7 +1255,7 @@ function renderBrowseList() {
   if (!list) return;
 
   if (TEMPLATES.length === 0) {
-    list.innerHTML = '<p class="browse-loading">Loading templates...</p>';
+    list.innerHTML = '<p class="browse-loading">Loading products...</p>';
     return;
   }
 
@@ -1247,7 +1263,7 @@ function renderBrowseList() {
   const available = TEMPLATES.filter(t => t.price > 0 && !cartIds.includes(t.id));
 
   if (available.length === 0) {
-    list.innerHTML = '<p class="browse-empty">All templates are already in your cart.</p>';
+    list.innerHTML = '<p class="browse-empty">All products are already in your cart.</p>';
     return;
   }
 
@@ -1288,7 +1304,7 @@ document.getElementById('browseOverlay').addEventListener('click', closeBrowseMo
 
 document.getElementById('browseDoneBtn').addEventListener('click', function() {
   if (selectedTemplates.length === 0) {
-    showToast('No templates selected');
+    showToast('No products selected');
     return;
   }
   for (const id of selectedTemplates) {
@@ -1396,7 +1412,7 @@ async function proceedToCartCheckout() {
               updateCartUI();
               closeCheckout();
               document.getElementById('checkoutForm').reset();
-              showToast('All templates unlocked! Download from your Profile.');
+              showToast('All products unlocked! Download from your Profile.');
             } else {
               throw new Error(verifyResult.error || 'Backend verification failed.');
             }
@@ -1509,12 +1525,12 @@ async function initializeApp() {
 
   // Offline mode: show cached templates
   if (!navigator.onLine) {
-    resultsCount.innerHTML = 'You are offline. Please reconnect to load templates.';
+    resultsCount.innerHTML = 'You are offline. Please reconnect to load products.';
     const cached = localStorage.getItem('cachedTemplates');
     if (cached) {
       try {
         TEMPLATES = JSON.parse(cached);
-        resultsCount.innerHTML = 'Showing cached templates — you are offline.';
+        resultsCount.innerHTML = 'Showing cached products — you are offline.';
         runFilter();
       } catch { renderGrid(); }
     } else {
@@ -1553,7 +1569,7 @@ document.getElementById('freeGrid').innerHTML = `
     runFilter();
   } catch (err) {
     console.error('Supabase connection failed:', err);
-    resultsCount.innerHTML = 'Offline mode — showing <strong>0</strong> templates';
+    resultsCount.innerHTML = 'Offline mode — showing <strong>0</strong> products';
     renderGrid();
   }
 }
